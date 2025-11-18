@@ -2,7 +2,9 @@
 
 namespace App\Filament\Resources\Users\Schemas;
 
+use Filament\Actions\SelectAction;
 use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
@@ -17,6 +19,11 @@ class UserForm
                 TextInput::make('email')
                     ->label('Email address')
                     ->email()
+                    ->required(),
+                    Select::make('role')
+                    ->options([
+                    'admin' => 'admin',
+                    'user' => 'user',])
                     ->required(),
                 DateTimePicker::make('email_verified_at'),
                 TextInput::make('password')
